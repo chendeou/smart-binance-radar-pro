@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-radar-backend
+    env: node
+    plan: free
+    repo: <REPO>
+    branch: main
+    buildCommand: npm ci
+    startCommand: node server.js
+  - type: static
+    name: smart-radar-frontend
+    repo: <REPO>
+    branch: main
+    root: frontend
+    buildCommand: cd frontend && npm ci && npm run build
+    publishPath: frontend/dist
